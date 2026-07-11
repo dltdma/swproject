@@ -19,9 +19,13 @@ from utils import (
     percentile_rank,
     build_recommendations,
     compute_condition_score,
+    apply_bottom_fixed_sidebar_css,
+    render_water_stamp_widget,
 )
 
-st.set_page_config(page_title="결과 분석", page_icon="📊", layout="centered")
+st.set_page_config(page_title="결과 분석", page_icon="📊", layout="centered", initial_sidebar_state="expanded")
+apply_bottom_fixed_sidebar_css()
+render_water_stamp_widget()
 
 st.title("📊 나의 피부 컨디션 분석 결과")
 

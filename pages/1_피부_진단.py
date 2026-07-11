@@ -9,7 +9,11 @@ st.session_state["user_input"]에 저장한다.
 
 import streamlit as st
 
-st.set_page_config(page_title="피부 진단", page_icon="🩺", layout="centered")
+from utils import apply_bottom_fixed_sidebar_css, render_water_stamp_widget
+
+st.set_page_config(page_title="피부 진단", page_icon="🩺", layout="centered", initial_sidebar_state="expanded")
+apply_bottom_fixed_sidebar_css()
+render_water_stamp_widget()
 
 # ------------------------------------------------------------------
 # 카드 퀴즈 스타일 (버튼을 큼직한 카드처럼 보이게)

@@ -6,13 +6,22 @@ app.py
 """
 
 import streamlit as st
-from utils import load_sleep_data, load_weather_data, get_weather_summary
+from utils import (
+    load_sleep_data,
+    load_weather_data,
+    get_weather_summary,
+    apply_bottom_fixed_sidebar_css,
+    render_water_stamp_widget,
+)
 
 st.set_page_config(
     page_title="시험기간 피부 컨디션 분석기",
     page_icon="🧴",
     layout="centered",
+    initial_sidebar_state="expanded",
 )
+apply_bottom_fixed_sidebar_css()
+render_water_stamp_widget()
 
 st.title("🧴 시험기간 피부 컨디션 분석 & 맞춤 관리 추천")
 
