@@ -322,38 +322,81 @@ def compute_condition_score(user: dict, sleep_bm: dict, weather_sm: dict) -> int
 
 
 # ------------------------------------------------------------------
-# 4. 사이드바 레이아웃 (화면 하단 고정)
+# 4. 사이드바 레이아웃 (화면 하단 고정 내비게이션 바)
 # ------------------------------------------------------------------
 def apply_sidebar_css() -> None:
     """
-    사이드바를 화면 왼쪽의 일반적인 위치에 그대로 두되, 항상 펼쳐진 상태로
-    고정한다(접기 버튼 숨김). 또한 Streamlit이 자동으로 만들어주는
-    페이지 목록(홈/피부 진단/결과 분석 3개 링크)은 숨기고, 각 화면 안의
-    버튼을 눌러서 다음 화면으로 넘어가는 '앱처럼' 흐름을 사용한다.
+    사이드바를 화면 왼쪽이 아니라 화면 '하단'에 가로로 고정된 내비게이션
+    바처럼 보이게 만든다. 접기 버튼과 Streamlit이 자동으로 만들어주는
+    페이지 목록은 숨기고, 대신 `render_bottom_nav()`가 그리는 커스텀
+    버튼(홈/피부 진단/결과 분석)을 눌러서 화면을 전환한다.
+    본문 내용이 하단 바에 가려지지 않도록 본문 아래쪽에 여백을 추가한다.
     모든 페이지(app.py, pages/*.py)의 st.set_page_config() 직후에 호출한다.
     """
     st.markdown(
         """
         <style>
-        /* 접기 버튼/접힌 화살표를 숨겨서 사이드바가 항상 펼쳐진 상태 유지 */
+        /* 접기 버튼/접힌 화살표 숨김 (하단 바는 항상 펼쳐진 상태 유지) */
         [data-testid="stSidebarCollapseButton"],
         [data-testid="stSidebarCollapsedControl"],
         div[data-testid="stSidebarCollapsed"] {
             display: none !important;
         }
-        section[data-testid="stSidebar"] {
-            transform: none !important;
-            visibility: visible !important;
-        }
 
-        /* 자동 생성되는 페이지 이동 목록은 숨기고, 화면 안 버튼으로만 이동 */
+        /* 자동 생성되는 페이지 이동 목록은 숨기고, 커스텀 하단 버튼만 사용 */
         div[data-testid="stSidebarNav"] {
             display: none !important;
+        }
+
+        /* 사이드바를 화면 하단에 고정된 가로 바로 재배치 */
+        section[data-testid="stSidebar"] {
+            position: fixed !important;
+            top: auto !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+            max-height: 42vh;
+            overflow-y: auto;
+            transform: none !important;
+            visibility: visible !important;
+            z-index: 999999;
+            border-top: 1px solid rgba(49, 51, 63, 0.2);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+        }
+        section[data-testid="stSidebar"] > div {
+            width: 100% !important;
+            padding-top: 0.75rem;
+        }
+
+        /* 본문이 하단 바에 가려지지 않도록 여백 확보 */
+        .main .block-container {
+            padding-bottom: 14rem;
         }
         </style>
         """,
         unsafe_allow_html=True,
     )
+
+
+def render_bottom_nav() -> None:
+    """
+    화면 하단 내비게이션 바 맨 위에 홈 / 피부 진단 / 결과 분석 버튼을
+    가로로 나란히 그린다. 버튼을 누르면 바로 해당 화면으로 이동한다.
+    """
+    with st.sidebar:
+        st.markdown("**📍 바로가기**")
+        col_home, col_diag, col_result = st.columns(3)
+        if col_home.button("🏠 홈", key="bottom_nav_home", width="stretch"):
+            st.switch_page("app.py")
+        if col_diag.button("🩺 피부 진단", key="bottom_nav_diag", width="stretch"):
+            st.switch_page("pages/1_피부_진단.py")
+        if col_result.button("📊 결과 분석", key="bottom_nav_result", width="stretch"):
+            st.switch_page("pages/2_결과_분석.py")
+        st.divider()
 
 
 # ------------------------------------------------------------------

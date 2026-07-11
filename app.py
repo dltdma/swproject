@@ -11,6 +11,7 @@ from utils import (
     load_weather_data,
     get_weather_summary,
     apply_sidebar_css,
+    render_bottom_nav,
     render_water_stamp_widget,
 )
 
@@ -21,6 +22,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 apply_sidebar_css()
+render_bottom_nav()
 render_water_stamp_widget()
 
 st.title("🧴 시험기간 피부 컨디션 분석 & 맞춤 관리 추천")

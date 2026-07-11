@@ -34,6 +34,18 @@ streamlit run app.py
 - 위 문제를 README에 명시된 구조에 맞게 정리했습니다: csv 파일을 `data/`로 이동, `abc.py`를
   `pages/2_결과_분석.py`로 이동, 누락된 `pages/1_피부_진단.py` 셀프 진단 폼을 새로 작성(피부 타입,
   고민, 수면시간/질, 스트레스, 활동량, 물 섭취량 입력 → `st.session_state["user_input"]`에 저장).
+- `streamlit`/`pandas`/`altair`가 설치되어 있지 않아 워크플로가 `streamlit: command not found`로
+  실패하고 있었습니다. 패키지를 설치해 정상 실행되도록 했습니다.
+
+## 이후 추가한 기능
+- **하단 고정 내비게이션 바**: 기존에는 사이드바가 화면 왼쪽에 있었지만, 이제
+  `apply_sidebar_css()`가 사이드바를 화면 **하단**에 가로로 고정된 바로 재배치합니다.
+  `render_bottom_nav()`가 그 바 위쪽에 "🏠 홈 / 🩺 피부 진단 / 📊 결과 분석" 버튼 3개를
+  가로로 그리며, 눌렀을 때 `st.switch_page()`로 즉시 해당 화면으로 이동합니다
+  (모든 페이지의 `st.set_page_config()` 직후에 `render_bottom_nav()` 호출).
+- **물마시기 스탬프**: `render_water_stamp_widget()`이 하단 바 아래쪽에 오늘 마신 물 컵 수를
+  기록하는 위젯을 그립니다. `data/water_log.json`에 날짜별 기록을 저장하고, 목표(8컵) 달성
+  연속일수(스트릭)를 계산해 보여줍니다.
 
 ## User preferences
 (아직 특별히 기록된 선호사항 없음)

@@ -20,11 +20,13 @@ from utils import (
     build_recommendations,
     compute_condition_score,
     apply_sidebar_css,
+    render_bottom_nav,
     render_water_stamp_widget,
 )
 
 st.set_page_config(page_title="결과 분석", page_icon="📊", layout="centered", initial_sidebar_state="expanded")
 apply_sidebar_css()
+render_bottom_nav()
 render_water_stamp_widget()
 
 st.title("📊 나의 피부 컨디션 분석 결과")
