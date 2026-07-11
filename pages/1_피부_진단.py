@@ -225,4 +225,5 @@ if st.button("진단 결과 보기 →", type="primary", width="stretch"):
             "activity_level": int(st.session_state[_state_key("activity_level")]),
             "water_cups": int(st.session_state[_state_key("water_cups")]),
         }
-        st.success("입력이 저장되었어요! 왼쪽 사이드바에서 **'2 결과 분석'** 페이지로 이동해주세요.")
+        st.success("입력이 저장되었어요! 결과 분석 페이지로 이동할게요...")
+        st.switch_page("pages/2_결과_분석.py")
