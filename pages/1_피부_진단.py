@@ -9,9 +9,10 @@ st.session_state["user_input"]에 저장한다.
 
 import streamlit as st
 
-from utils import bottom_action_bar
+from utils import bottom_action_bar, apply_calm_clinic_theme
 
 st.set_page_config(page_title="피부 진단", page_icon="🩺", layout="centered")
+apply_calm_clinic_theme()
 
 # ------------------------------------------------------------------
 # 카드 퀴즈 스타일 (버튼을 큼직한 카드처럼 보이게)

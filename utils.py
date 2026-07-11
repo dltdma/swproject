@@ -330,32 +330,186 @@ def bottom_action_bar():
                 st.switch_page("pages/1_피부_진단.py")
     """
     st.markdown(
-        """
+        f"""
         <style>
         /* 사이드바를 완전히 없애고, 화면 하단 버튼으로만 이동한다 */
         section[data-testid="stSidebar"],
-        div[data-testid="stSidebarCollapsedControl"] {
+        div[data-testid="stSidebarCollapsedControl"] {{
             display: none !important;
-        }
+        }}
 
         /* 본문이 하단 고정 바에 가려지지 않도록 여백 확보 */
-        .main .block-container {
+        .main .block-container {{
             padding-bottom: 7rem;
-        }
-        div.st-key-bottom_action_bar {
+        }}
+        div.st-key-bottom_action_bar {{
             position: fixed;
             left: 0;
             right: 0;
             bottom: 0;
             width: 100%;
-            background: white;
+            background: {THEME_BG};
             padding: 0.9rem 1.5rem calc(0.9rem + env(safe-area-inset-bottom, 0px));
-            border-top: 1px solid rgba(49, 51, 63, 0.2);
-            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+            border-top: 1px solid {THEME_BORDER};
+            box-shadow: 0 -8px 24px -6px rgba(74, 120, 90, 0.18);
             z-index: 999999;
-        }
+        }}
         </style>
         """,
         unsafe_allow_html=True,
     )
     return st.container(key="bottom_action_bar")
+
+
+# ------------------------------------------------------------------
+# 5. "차분한 클리닉(Calm Clinic)" 디자인 시안 -- 전역 테마 + 컴포넌트
+# ------------------------------------------------------------------
+THEME_PRIMARY = "#4A785A"
+THEME_PRIMARY_DARK = "#3D644A"
+THEME_BG = "#F9FBF9"
+THEME_SURFACE = "#F1F6F2"
+THEME_BORDER = "#E9EFEA"
+THEME_TEXT = "#1E2D24"
+THEME_TEXT_MUTED = "#5C6E63"
+THEME_TEXT_SOFT = "#6D8074"
+
+
+def apply_calm_clinic_theme():
+    """
+    '차분한 클리닉' 디자인 시안을 앱 전체에 적용하는 전역 CSS.
+    세이지 그린 + 화이트 톤, Noto Sans KR 폰트, 부드러운 카드/버튼 스타일.
+    각 페이지의 st.set_page_config() 직후에 한 번 호출한다.
+    """
+    st.markdown(
+        f"""
+        <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+
+        html, body, [class*="css"] {{
+            font-family: 'Noto Sans KR', sans-serif;
+        }}
+
+        .stApp {{
+            background-color: {THEME_BG};
+        }}
+
+        h1, h2, h3, h4, h5 {{
+            color: {THEME_TEXT} !important;
+            font-weight: 600 !important;
+        }}
+
+        p, li, span, label {{
+            color: {THEME_TEXT_MUTED};
+        }}
+
+        /* 기본(primary) 버튼: 세이지 그린 */
+        div[data-testid="stButton"] button[kind="primary"],
+        button[data-testid="stBaseButton-primary"] {{
+            background-color: {THEME_PRIMARY} !important;
+            border-color: {THEME_PRIMARY} !important;
+            color: white !important;
+            border-radius: 14px !important;
+        }}
+        div[data-testid="stButton"] button[kind="primary"]:hover,
+        button[data-testid="stBaseButton-primary"]:hover {{
+            background-color: {THEME_PRIMARY_DARK} !important;
+            border-color: {THEME_PRIMARY_DARK} !important;
+        }}
+        div[data-testid="stButton"] button[kind="secondary"],
+        button[data-testid="stBaseButton-secondary"] {{
+            border-color: {THEME_BORDER} !important;
+            color: {THEME_TEXT} !important;
+            border-radius: 14px !important;
+        }}
+
+        /* 카드형 컨테이너 (st.container(border=True)) */
+        div[data-testid="stVerticalBlockBorderWrapper"] {{
+            border-color: {THEME_BORDER} !important;
+            border-radius: 18px !important;
+        }}
+
+        /* expander (데이터 미리보기 등) */
+        div[data-testid="stExpander"] {{
+            border-color: {THEME_BORDER} !important;
+            border-radius: 18px !important;
+            background-color: white;
+        }}
+        div[data-testid="stExpander"] summary {{
+            color: {THEME_TEXT} !important;
+        }}
+
+        /* metric 카드 */
+        div[data-testid="stMetric"] {{
+            background-color: white;
+            border: 1px solid {THEME_BORDER};
+            border-radius: 14px;
+            padding: 0.8rem;
+        }}
+
+        /* progress bar */
+        div[data-testid="stProgress"] div[role="progressbar"] > div {{
+            background-color: {THEME_PRIMARY} !important;
+        }}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def header_icon_badge(icon: str = "💧"):
+    """CalmClinic 디자인의 상단 아이콘 배지."""
+    st.markdown(
+        f"""
+        <div style="
+            width:3.2rem;height:3.2rem;border-radius:1rem;
+            background:{THEME_SURFACE};color:{THEME_PRIMARY};
+            display:flex;align-items:center;justify-content:center;
+            font-size:1.5rem;margin-bottom:1rem;
+            border:1px solid #DDE7DF;box-shadow:0 1px 4px rgba(0,0,0,0.04);
+        ">{icon}</div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def feature_card(icon: str, title: str, desc: str):
+    """CalmClinic 디자인의 데이터 항목 카드 (아이콘 + 제목 + 설명)."""
+    st.markdown(
+        f"""
+        <div style="
+            background:white;border:1px solid {THEME_BORDER};border-radius:20px;
+            padding:1.1rem 1.3rem;margin-bottom:0.7rem;
+            display:flex;align-items:flex-start;gap:0.9rem;
+            box-shadow:0 4px 24px -6px rgba(74,120,90,0.08);
+        ">
+            <div style="
+                flex-shrink:0;width:2.6rem;height:2.6rem;border-radius:12px;
+                background:{THEME_SURFACE};color:{THEME_PRIMARY};
+                display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+            ">{icon}</div>
+            <div>
+                <div style="font-weight:600;color:{THEME_TEXT};margin-bottom:0.2rem;">{title}</div>
+                <div style="font-size:0.9rem;color:{THEME_TEXT_SOFT};">{desc}</div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def step_item(num: int, text: str):
+    """CalmClinic 디자인의 '사용 방법' 번호 스텝 아이템."""
+    st.markdown(
+        f"""
+        <div style="display:flex;gap:1rem;margin-bottom:1.1rem;align-items:flex-start;">
+            <div style="
+                flex-shrink:0;width:1.9rem;height:1.9rem;border-radius:50%;
+                border:1px solid #D5E1D8;background:white;color:{THEME_PRIMARY};
+                display:flex;align-items:center;justify-content:center;
+                font-size:0.85rem;font-weight:600;
+            ">{num}</div>
+            <div style="padding-top:0.15rem;font-size:0.95rem;color:#4A5D52;line-height:1.6;">{text}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )

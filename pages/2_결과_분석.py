@@ -20,9 +20,11 @@ from utils import (
     build_recommendations,
     compute_condition_score,
     bottom_action_bar,
+    apply_calm_clinic_theme,
 )
 
 st.set_page_config(page_title="결과 분석", page_icon="📊", layout="centered")
+apply_calm_clinic_theme()
 
 st.title("📊 나의 피부 컨디션 분석 결과")
 
@@ -87,7 +89,11 @@ compare_chart = (
     .encode(
         x=alt.X("항목:N", title=None, axis=alt.Axis(labelAngle=0)),
         y=alt.Y("값:Q", title=None),
-        color=alt.Color("구분:N", title=None),
+        color=alt.Color(
+            "구분:N",
+            title=None,
+            scale=alt.Scale(domain=["나", "또래 평균"], range=["#4A785A", "#B7CDBD"]),
+        ),
         xOffset="구분:N",
         tooltip=["항목", "구분", "값"],
     )

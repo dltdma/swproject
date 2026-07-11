@@ -43,6 +43,15 @@ streamlit run app.py
   `with bottom_action_bar(): st.button(...)` 형태로 그 안에 다음 화면으로 이동하는 버튼을 넣습니다
   (홈 → 피부 진단 → 결과 분석 순서로 `st.switch_page()` 사용).
   - 물마시기 스탬프 기능은 사용자 요청으로 제거했습니다.
+- **최근 날씨 추이 그래프 한국어 표기**: `st.line_chart` 범례가 영어 컬럼명(`temp_c`, `humidity_pct`)으로
+  표시되던 문제를 고쳐서, 이제 "기온(℃)"/"습도(%)"로 한국어 범례가 표시되고 색도 진한 파랑(기온)·
+  하늘색(습도)으로 구분됩니다 (`pages/2_결과_분석.py`).
+- **디자인 시안 A(차분한 클리닉) 적용**: 캔버스 목업 사이드박스에서 3가지 디자인 시안(A. 차분한 클리닉,
+  B. 포근한 셀프케어 저널, C. 미니멀 다크모드)을 만들어 비교한 뒤, 사용자가 A를 최종 선택했습니다.
+  세이지 그린(`#4A785A`) + 화이트 톤, Noto Sans KR 폰트, 부드러운 카드/버튼 스타일을
+  `utils.apply_calm_clinic_theme()`로 앱 전역에 적용했고, `header_icon_badge()` / `feature_card()` /
+  `step_item()` 헬퍼로 홈 화면 구성 요소를 디자인 시안과 동일하게 재구성했습니다. 테마 색상은
+  `.streamlit/config.toml`에도 반영되어 있습니다.
 
 ## User preferences
 (아직 특별히 기록된 선호사항 없음)
