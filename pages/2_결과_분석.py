@@ -108,7 +108,8 @@ st.divider()
 st.subheader("🌦️ 최근 날씨 추이 (습도 · 기온)")
 
 daily = weather_df.groupby("date")[["temp_c", "humidity_pct"]].mean().round(1)
-st.line_chart(daily)
+daily = daily.rename(columns={"temp_c": "기온(℃)", "humidity_pct": "습도(%)"})
+st.line_chart(daily, color=["#2563eb", "#38bdf8"])
 
 st.caption(
     f"{weather_sm['date_start']} ~ {weather_sm['date_end']} 평균 습도 "
@@ -123,7 +124,8 @@ st.divider()
 # ---------------------------------------------------------------
 st.subheader("⏰ 시간대별 습도 패턴")
 
-st.line_chart(hourly["hourly_df"][["humidity_pct"]])
+hourly_humidity = hourly["hourly_df"][["humidity_pct"]].rename(columns={"humidity_pct": "습도(%)"})
+st.line_chart(hourly_humidity, color=["#38bdf8"])
 
 driest_str = format_hour(hourly["driest_hour"])
 most_humid_str = format_hour(hourly["most_humid_hour"])
