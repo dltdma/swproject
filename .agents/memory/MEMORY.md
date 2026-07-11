@@ -1,0 +1,2 @@
+- [Mockup sandbox on Python-only projects](mockup-sandbox-nodejs-bootstrap.md) — createArtifact bootstrap needs Node.js; install it first if the project has no JS runtime.
+- [Design subagent template-literal escaping bug](design-subagent-template-literal-escaping.md) — watch for literal backslash-escaped backticks in generated TSX inline styles; they crash the Vite/Babel parser.
