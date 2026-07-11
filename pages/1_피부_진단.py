@@ -9,12 +9,9 @@ st.session_state["user_input"]에 저장한다.
 
 import streamlit as st
 
-from utils import apply_sidebar_css, render_bottom_nav, render_water_stamp_widget
+from utils import bottom_action_bar
 
-st.set_page_config(page_title="피부 진단", page_icon="🩺", layout="centered", initial_sidebar_state="expanded")
-apply_sidebar_css()
-render_bottom_nav()
-render_water_stamp_widget()
+st.set_page_config(page_title="피부 진단", page_icon="🩺", layout="centered")
 
 # ------------------------------------------------------------------
 # 카드 퀴즈 스타일 (버튼을 큼직한 카드처럼 보이게)
@@ -212,23 +209,24 @@ st.divider()
 # ------------------------------------------------------------------
 REQUIRED_FIELDS = ["skin_type", "sleep_hours", "sleep_quality", "stress_level", "activity_level", "water_cups"]
 
-if st.button("진단 결과 보기 →", type="primary", width="stretch"):
-    missing = [
-        title
-        for field, title, _, _, kind in QUESTIONS
-        if field in REQUIRED_FIELDS and not _is_answered(field, kind)
-    ]
-    if missing:
-        st.warning("아직 답하지 않은 질문이 있어요: " + ", ".join(missing))
-    else:
-        st.session_state["user_input"] = {
-            "skin_type": st.session_state[_state_key("skin_type")],
-            "concerns": list(st.session_state[_state_key("concerns")]),
-            "sleep_hours": float(st.session_state[_state_key("sleep_hours")]),
-            "sleep_quality": int(st.session_state[_state_key("sleep_quality")]),
-            "stress_level": int(st.session_state[_state_key("stress_level")]),
-            "activity_level": int(st.session_state[_state_key("activity_level")]),
-            "water_cups": int(st.session_state[_state_key("water_cups")]),
-        }
-        st.success("입력이 저장되었어요! 결과 분석 페이지로 이동할게요...")
-        st.switch_page("pages/2_결과_분석.py")
+with bottom_action_bar():
+    if st.button("다음으로 →", type="primary", width="stretch"):
+        missing = [
+            title
+            for field, title, _, _, kind in QUESTIONS
+            if field in REQUIRED_FIELDS and not _is_answered(field, kind)
+        ]
+        if missing:
+            st.warning("아직 답하지 않은 질문이 있어요: " + ", ".join(missing))
+        else:
+            st.session_state["user_input"] = {
+                "skin_type": st.session_state[_state_key("skin_type")],
+                "concerns": list(st.session_state[_state_key("concerns")]),
+                "sleep_hours": float(st.session_state[_state_key("sleep_hours")]),
+                "sleep_quality": int(st.session_state[_state_key("sleep_quality")]),
+                "stress_level": int(st.session_state[_state_key("stress_level")]),
+                "activity_level": int(st.session_state[_state_key("activity_level")]),
+                "water_cups": int(st.session_state[_state_key("water_cups")]),
+            }
+            st.success("입력이 저장되었어요! 결과 분석 페이지로 이동할게요...")
+            st.switch_page("pages/2_결과_분석.py")

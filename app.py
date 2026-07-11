@@ -10,20 +10,14 @@ from utils import (
     load_sleep_data,
     load_weather_data,
     get_weather_summary,
-    apply_sidebar_css,
-    render_bottom_nav,
-    render_water_stamp_widget,
+    bottom_action_bar,
 )
 
 st.set_page_config(
     page_title="시험기간 피부 컨디션 분석기",
     page_icon="🧴",
     layout="centered",
-    initial_sidebar_state="expanded",
 )
-apply_sidebar_css()
-render_bottom_nav()
-render_water_stamp_widget()
 
 st.title("🧴 시험기간 피부 컨디션 분석 & 맞춤 관리 추천")
 
@@ -62,5 +56,6 @@ with st.expander("📁 사용 중인 데이터 미리보기"):
         st.metric("평균 습도", f"{wsum['avg_humidity']:.0f} %")
         st.metric("평균 강수확률", f"{wsum['avg_rain_prob']:.0f} %")
 
-if st.button("🩺 피부 진단 시작하기 →", type="primary", width="stretch"):
-    st.switch_page("pages/1_피부_진단.py")
+with bottom_action_bar():
+    if st.button("🩺 피부 진단 시작하기 →", type="primary", width="stretch"):
+        st.switch_page("pages/1_피부_진단.py")
