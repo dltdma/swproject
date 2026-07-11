@@ -9,10 +9,10 @@ st.session_state["user_input"]에 저장한다.
 
 import streamlit as st
 
-from utils import apply_bottom_fixed_sidebar_css, render_water_stamp_widget
+from utils import apply_sidebar_css, render_water_stamp_widget
 
 st.set_page_config(page_title="피부 진단", page_icon="🩺", layout="centered", initial_sidebar_state="expanded")
-apply_bottom_fixed_sidebar_css()
+apply_sidebar_css()
 render_water_stamp_widget()
 
 # ------------------------------------------------------------------

@@ -2,7 +2,7 @@
 app.py
 ------
 시험기간 피부 컨디션 분석 & 맞춤 관리 추천 시스템 - 메인(홈) 페이지
-왼쪽 사이드바에서 '피부 진단' -> '결과 분석' 순서로 이동합니다.
+화면 안의 버튼을 눌러 '피부 진단' -> '결과 분석' 순서로 이동합니다.
 """
 
 import streamlit as st
@@ -10,7 +10,7 @@ from utils import (
     load_sleep_data,
     load_weather_data,
     get_weather_summary,
-    apply_bottom_fixed_sidebar_css,
+    apply_sidebar_css,
     render_water_stamp_widget,
 )
 
@@ -20,7 +20,7 @@ st.set_page_config(
     layout="centered",
     initial_sidebar_state="expanded",
 )
-apply_bottom_fixed_sidebar_css()
+apply_sidebar_css()
 render_water_stamp_widget()
 
 st.title("🧴 시험기간 피부 컨디션 분석 & 맞춤 관리 추천")
@@ -36,9 +36,9 @@ st.markdown(
 
 ---
 ### 👉 사용 방법
-1. 왼쪽 사이드바에서 **"1 피부 진단"** 페이지로 이동해 간단한 질문에 답해주세요.
-2. **"2 결과 분석"** 페이지에서 나의 상태를 데이터와 비교한 분석 결과와
-   맞춤 관리 추천을 확인하세요.
+1. 아래 **"피부 진단 시작하기"** 버튼을 눌러 간단한 질문에 답해주세요.
+2. 진단이 끝나면 나의 상태를 데이터와 비교한 분석 결과와
+   맞춤 관리 추천을 바로 확인할 수 있어요.
 """
 )
 
@@ -60,4 +60,5 @@ with st.expander("📁 사용 중인 데이터 미리보기"):
         st.metric("평균 습도", f"{wsum['avg_humidity']:.0f} %")
         st.metric("평균 강수확률", f"{wsum['avg_rain_prob']:.0f} %")
 
-st.info("⬅️ 사이드바에서 **'1 피부 진단'** 페이지를 눌러 진단을 시작해보세요!")
+if st.button("🩺 피부 진단 시작하기 →", type="primary", width="stretch"):
+    st.switch_page("pages/1_피부_진단.py")

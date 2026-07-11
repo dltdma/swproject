@@ -324,56 +324,31 @@ def compute_condition_score(user: dict, sleep_bm: dict, weather_sm: dict) -> int
 # ------------------------------------------------------------------
 # 4. 사이드바 레이아웃 (화면 하단 고정)
 # ------------------------------------------------------------------
-def apply_bottom_fixed_sidebar_css() -> None:
+def apply_sidebar_css() -> None:
     """
-    사이드바를 화면 '하단'에 고정시키고, 스크롤을 내려도 항상 화면에
-    붙어있도록(접히지 않도록) 만드는 CSS. 모든 페이지(app.py, pages/*.py)의
-    st.set_page_config() 직후에 호출해서 사용한다.
+    사이드바를 화면 왼쪽의 일반적인 위치에 그대로 두되, 항상 펼쳐진 상태로
+    고정한다(접기 버튼 숨김). 또한 Streamlit이 자동으로 만들어주는
+    페이지 목록(홈/피부 진단/결과 분석 3개 링크)은 숨기고, 각 화면 안의
+    버튼을 눌러서 다음 화면으로 넘어가는 '앱처럼' 흐름을 사용한다.
+    모든 페이지(app.py, pages/*.py)의 st.set_page_config() 직후에 호출한다.
     """
     st.markdown(
         """
         <style>
-        /* 사이드바를 화면 하단에 고정 */
-        section[data-testid="stSidebar"] {
-            position: fixed !important;
-            top: auto !important;
-            left: 0 !important;
-            right: 0 !important;
-            bottom: 0 !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            height: auto !important;
-            max-height: 40vh;
-            overflow-y: auto;
-            transform: none !important;
-            visibility: visible !important;
-            z-index: 999999;
-            border-top: 1px solid rgba(49, 51, 63, 0.2);
-            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.10);
-        }
-
-        /* 접기 버튼/접힌 화살표를 숨겨서 항상 펼쳐진 상태로 유지 */
+        /* 접기 버튼/접힌 화살표를 숨겨서 사이드바가 항상 펼쳐진 상태 유지 */
         [data-testid="stSidebarCollapseButton"],
         [data-testid="stSidebarCollapsedControl"],
         div[data-testid="stSidebarCollapsed"] {
             display: none !important;
         }
-
-        /* 좁은 하단 바 느낌에 맞게 내부 여백 정리 */
-        section[data-testid="stSidebar"] > div {
-            padding-top: 0.75rem;
+        section[data-testid="stSidebar"] {
+            transform: none !important;
+            visibility: visible !important;
         }
 
-        /* 페이지 이동 링크를 가로로 나열 */
-        div[data-testid="stSidebarNav"] ul {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.25rem 0.75rem;
-        }
-
-        /* 메인 콘텐츠가 하단 고정 사이드바에 가려지지 않도록 여백 확보 */
-        div[data-testid="stAppViewContainer"] .main .block-container {
-            padding-bottom: 42vh;
+        /* 자동 생성되는 페이지 이동 목록은 숨기고, 화면 안 버튼으로만 이동 */
+        div[data-testid="stSidebarNav"] {
+            display: none !important;
         }
         </style>
         """,

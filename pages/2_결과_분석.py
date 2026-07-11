@@ -19,12 +19,12 @@ from utils import (
     percentile_rank,
     build_recommendations,
     compute_condition_score,
-    apply_bottom_fixed_sidebar_css,
+    apply_sidebar_css,
     render_water_stamp_widget,
 )
 
 st.set_page_config(page_title="결과 분석", page_icon="📊", layout="centered", initial_sidebar_state="expanded")
-apply_bottom_fixed_sidebar_css()
+apply_sidebar_css()
 render_water_stamp_widget()
 
 st.title("📊 나의 피부 컨디션 분석 결과")
@@ -154,3 +154,11 @@ for tip in tips:
 
 st.divider()
 st.caption("본 분석은 참고용이며, 심각한 피부 트러블은 전문의와 상담하는 것을 권장합니다.")
+
+col_a, col_b = st.columns(2)
+with col_a:
+    if st.button("🔄 다시 진단하기", width="stretch"):
+        st.switch_page("pages/1_피부_진단.py")
+with col_b:
+    if st.button("🏠 처음으로", width="stretch"):
+        st.switch_page("app.py")
