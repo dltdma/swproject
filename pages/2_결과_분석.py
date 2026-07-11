@@ -5,6 +5,7 @@ pages/2_결과_분석.py
 맞춤형 관리 추천을 보여주는 페이지.
 """
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -66,16 +67,31 @@ st.subheader("🛌 나의 생활습관 vs 또래 평균")
 
 compare_df = pd.DataFrame(
     {
-        "나": [user["sleep_hours"], user["stress_level"], user["activity_level"]],
-        "또래 평균": [
+        "항목": ["수면시간(h)", "스트레스(1-10)", "활동량(분)"] * 2,
+        "구분": ["나"] * 3 + ["또래 평균"] * 3,
+        "값": [
+            user["sleep_hours"],
+            user["stress_level"],
+            user["activity_level"],
             round(sleep_bm["sleep_hours"], 1),
             round(sleep_bm["stress_level"], 1),
             round(sleep_bm["activity_level"], 1),
         ],
-    },
-    index=["수면시간(h)", "스트레스(1-10)", "활동량(분)"],
+    }
 )
-st.bar_chart(compare_df)
+
+compare_chart = (
+    alt.Chart(compare_df)
+    .mark_bar()
+    .encode(
+        x=alt.X("항목:N", title=None, axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("값:Q", title=None),
+        color=alt.Color("구분:N", title=None),
+        xOffset="구분:N",
+        tooltip=["항목", "구분", "값"],
+    )
+)
+st.altair_chart(compare_chart, width="stretch")
 
 sleep_pct = percentile_rank(sleep_df, "sleep_hours", user["sleep_hours"])
 st.caption(
